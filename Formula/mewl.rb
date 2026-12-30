@@ -2,25 +2,25 @@
 class Mewl < Formula
   desc "Generate and validate Mule applications written in Mewl YAML"
   homepage "https://github.com/sravannerella/mewl"
-  version "0.23.0"
+  version "0.23.1"
 
-  release_url = "https://github.com/sravannerella/mewl/releases/download/v0.23.0"
+  release_url = "https://github.com/sravannerella/mewl/releases/download/v0.23.1"
 
   on_macos do
     on_arm do
-      url "#{release_url}/mewl-0.23.0-darwin-arm64.tar.gz"
-      sha256 "fa2bbe34e492287759f8012bc8a65a756a840fb8600c32c9c01419a73f7461b4"
+      url "#{release_url}/mewl-0.23.1-darwin-arm64.tar.gz"
+      sha256 "32cc4b03f0a1bbf41fc5a7ad502b3a7ab25e8b6ab5fd058a1d9456e8b10c1107"
     end
     on_intel do
-      url "#{release_url}/mewl-0.23.0-darwin-x64.tar.gz"
-      sha256 "fe7497c6d30dfc2d46cd7f243bddb08fceabde8efb9a5572e8e4f534c0c99f40"
+      url "#{release_url}/mewl-0.23.1-darwin-x64.tar.gz"
+      sha256 "efc8ab0df93298179aa18a32aa393c58a04896c05dba29a70261ec6434ee89f9"
     end
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "#{release_url}/mewl-0.23.0-linux-x64.tar.gz"
-    sha256 "f2f324012f73ebb0afd428f832e2aea62e6de972eaaa480e779c0025e284e06b"
+    url "#{release_url}/mewl-0.23.1-linux-x64.tar.gz"
+    sha256 "6fa0a28c99822222a1bf3eb2a2aa27350506988f28ecf42555f628a463daaa71"
   end
 
   def install
