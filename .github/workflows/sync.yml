@@ -20,6 +20,8 @@ jobs:
           ref: main
       - name: Update the formula from the public release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           release=$(mktemp)
@@ -27,6 +29,8 @@ jobs:
           trap 'rm -f "$release" "$formula"' EXIT
 
           status=$(curl --silent --show-error --retry 3 --max-time 30 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
             --output "$release" --write-out '%{http_code}' \
             https://api.github.com/repos/sravannerella/mewl/releases/latest)
           case "$status" in
@@ -34,7 +38,10 @@ jobs:
             404)
               echo "::notice::The Mewl repository has no publicly accessible release yet."
               exit 0 ;;
-            *) echo "GitHub release lookup failed (HTTP $status)." >&2; exit 1 ;;
+            *)
+              echo "GitHub release lookup failed (HTTP $status)." >&2
+              jq -c '.message // empty' "$release" >&2 || true
+              exit 1 ;;
           esac
 
           tag=$(jq -er '.tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$release")
